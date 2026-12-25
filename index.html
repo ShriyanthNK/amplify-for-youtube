@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amplify for YouTube: a calmer, faster way to watch</title>
+  <meta name="description" content="A browser extension that hides Shorts and clutter, adds speed to 8×, moment pins and more. No account, no tracking.">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#"><img src="icon.png" alt="" width="30" height="30">Amplify for YouTube</a>
+    <nav aria-label="Page">
+      <a href="#features">Features</a>
+      <a href="#faq">Questions</a>
+      <a class="button small" href="#get">Get the beta</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Watch what you came for.</h1>
+      <p class="lead">You opened YouTube for one video. Amplify for YouTube hides Shorts and clutter so you can find it, then gives the player the controls it was missing.</p>
+      <div class="actions">
+        <a class="button" href="#get">Get the beta</a>
+        <button type="button" class="button ghost" id="clean" aria-pressed="false">Clean up the screen below</button>
+      </div>
+      <ul class="trust">
+        <li>No account</li>
+        <li>No tracking</li>
+        <li>Asks only for storage permission</li>
+      </ul>
+
+      <div class="demo">
+        <div class="screen" id="screen" aria-hidden="true">
+          <div class="bar"><span class="logo"></span><span class="search">Search</span></div>
+          <div class="chips"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="grid" id="grid"></div>
+          <div class="shorts"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <fieldset class="switches">
+          <legend>Flip a switch</legend>
+          <label>Hide Shorts<input type="checkbox" role="switch" data-class="no-shorts"></label>
+          <label>Hide topic buttons<input type="checkbox" role="switch" data-class="no-chips"></label>
+          <div class="slider">
+            <label for="perRow">Videos per row</label>
+            <output for="perRow" id="perRowText">YouTube default</output>
+            <input type="range" id="perRow" min="2" max="6" step="1" value="2">
+          </div>
+          <label>Clean look<input type="checkbox" role="switch" data-class="clean"></label>
+          <label>Search only<input type="checkbox" role="switch" data-class="search-only"></label>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="split" id="features">
+      <div>
+        <h2>Know how long it really takes</h2>
+        <p>Speed goes up to 8×, and the clock counts it. No more working out what 42 minutes is at 1.75×.</p>
+      </div>
+      <div class="panel">
+        <label for="speed">Speed <output id="rate">1×</output></label>
+        <input type="range" id="speed" min="1" max="8" step="0.25" value="1">
+        <p class="clock" id="left" aria-live="polite">42:00 left</p>
+      </div>
+    </section>
+
+    <section class="split">
+      <div>
+        <h2>Pin the moment</h2>
+        <p>Press <kbd>P</kbd> while watching, type a note, and a dot lands on the progress bar. Come back next week and jump straight to it.</p>
+      </div>
+      <div class="panel">
+        <div class="track">
+          <button type="button" style="left:18%" data-note="3:12  the setup you need first">Pin at 3:12</button>
+          <button type="button" style="left:47%" data-note="8:40  the part that finally made sense">Pin at 8:40</button>
+          <button type="button" style="left:81%" data-note="14:55  copy this shortcut">Pin at 14:55</button>
+        </div>
+        <p class="note" id="note" aria-live="polite">Choose a dot.</p>
+      </div>
+    </section>
+
+    <section class="product">
+      <div>
+        <h2>Every change is one switch</h2>
+        <p>Turn on only what you want. Changes apply while you watch, and turning a switch off puts YouTube back the way it was.</p>
+      </div>
+      <div class="shots">
+        <img src="popup-home.png" width="368" height="561" loading="lazy" alt="The extension's Home tab: switches for Shorts, videos per row, clean look and more">
+        <img src="popup-player.png" width="368" height="591" loading="lazy" alt="The extension's Player tab: sliders for speed, volume boost and quality">
+      </div>
+    </section>
+
+    <section>
+      <h2>Also in the box</h2>
+      <ul class="extras">
+        <li><b>Volume boost</b>Up to 300% for quiet videos.</li>
+        <li><b>Mini player</b>The video follows you into the comments.</li>
+        <li><b>Original audio</b>Skips automatic dubbing.</li>
+        <li><b>Video quality</b>Pick once, up to 4K.</li>
+        <li><b>Stop autoplay</b>One video means one video.</li>
+        <li><b>Screenshots</b>Save the frame you are looking at.</li>
+        <li><b>Quieter video pages</b>Hide comments, suggestions and end cards.</li>
+        <li><b>Theater by default</b>A bigger picture from the start.</li>
+      </ul>
+    </section>
+
+    <section class="promise">
+      <h2>Nothing about you leaves your browser</h2>
+      <p>No account, no server, no analytics. Settings sync through your own browser, and your pins stay on your computer. The only permission it asks for is storage, and it only runs on youtube.com. It does not block ads.</p>
+    </section>
+
+    <section class="get" id="get">
+      <h2>Try the beta</h2>
+      <p>It is not in an extension store yet, so you add it by hand. It takes about a minute in Chrome or Brave.</p>
+      <a class="button" href="https://github.com/ShriyanthNK/amplify-for-youtube/releases/latest/download/amplify-for-youtube-beta.zip">Download the beta</a>
+      <ol class="steps">
+        <li>Unzip the download and keep the folder somewhere it can stay.</li>
+        <li>Open <code>chrome://extensions</code> (or <code>brave://extensions</code>) and turn on Developer mode.</li>
+        <li>Choose <b>Load unpacked</b>, select the folder, then refresh YouTube.</li>
+      </ol>
+      <p class="small">The beta does not update itself. Download it again to get a newer version.</p>
+    </section>
+
+    <section class="faq" id="faq">
+      <h2>Questions</h2>
+      <details><summary>Does it block ads?</summary><p>No. Ads play as usual, and at normal speed even if you watch faster.</p></details>
+      <details><summary>What can it see?</summary><p>It runs only on youtube.com and keeps your settings and pins in your browser. It sends nothing anywhere.</p></details>
+      <details><summary>What happens when YouTube changes its design?</summary><p>A feature may stop working until it is updated. It is built to leave YouTube's normal page alone when that happens.</p></details>
+      <details><summary>Which browsers work?</summary><p>Chrome and Brave. Other Chromium browsers such as Edge should work but have not been tested.</p></details>
+      <details><summary>How do I remove it?</summary><p>Open your extensions page and choose Remove. Your pins are deleted with it.</p></details>
+    </section>
+
+    <section class="closer">
+      <h2>One video. Then get on with your day.</h2>
+      <a class="button" href="#get">Get the beta</a>
+    </section>
+  </main>
+
+  <footer>Amplify for YouTube is an independent project. It is not affiliated with, endorsed by or sponsored by YouTube or Google. YouTube is a trademark of Google LLC.</footer>
+  <script src="script.js"></script>
+</body>
+</html>
