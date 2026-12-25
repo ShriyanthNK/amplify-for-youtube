@@ -20,6 +20,7 @@ section + section { margin-top: 112px; }
 .logo { width: 24px; height: 24px; border-radius: 7px; background: var(--red); }
 .search { flex: 1; max-width: 360px; margin: 0 auto; padding: 5px 16px; border: 1px solid var(--raised); border-radius: 999px; color: #777; font-size: 13px; transition: transform .35s ease; }
 .chips { display: flex; gap: 8px; margin: 14px 0; }
+.no-chips .grid { margin-top: 28px; }
 .chips i { width: 64px; height: 22px; border-radius: 8px; background: var(--raised); }
 .grid { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: 14px 10px; }
 .card i { display: block; aspect-ratio: 16 / 9; border-radius: 8px; transition: border-radius .25s; }
