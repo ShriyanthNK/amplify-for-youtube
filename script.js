@@ -59,13 +59,53 @@ clean.addEventListener("click", () => {
 });
 
 const speed = document.getElementById("speed");
-speed.addEventListener("input", () => {
+const showSpeed = () => {
   const rate = Number(speed.value);
   const seconds = Math.round((42 * 60) / rate);
   document.getElementById("rate").textContent = `${rate}×`;
   document.getElementById("left").textContent =
     `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")} left`;
+};
+const setSpeed = (rate) => {
+  speed.value = rate;
+  showSpeed();
+};
+speed.addEventListener("input", showSpeed);
+
+// The same keys as the extension: D, S, R, and hold D for 3×.
+let timer = null;
+let before = null;
+let last = 2;
+const release = (tapped) => {
+  if (timer) {
+    clearTimeout(timer);
+    timer = null;
+    if (tapped) setSpeed(Number(speed.value) + 0.25);
+  } else if (before !== null) {
+    setSpeed(before);
+    before = null;
+  }
+};
+addEventListener("keydown", (event) => {
+  const key = event.key.toLowerCase();
+  if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+  const rate = Number(speed.value);
+  if (key === "s") setSpeed(rate - 0.25);
+  if (event.repeat) return;
+  if (key === "r") {
+    if (rate !== 1) last = rate;
+    setSpeed(rate === 1 ? last : 1);
+  }
+  if (key === "d") {
+    timer = setTimeout(() => {
+      timer = null;
+      before = Number(speed.value);
+      setSpeed(Math.max(3, before + 1));
+    }, 300);
+  }
 });
+addEventListener("keyup", (event) => event.key.toLowerCase() === "d" && release(true));
+addEventListener("blur", () => release(false));
 
 const pins = document.querySelectorAll(".track button");
 for (const pin of pins) {
